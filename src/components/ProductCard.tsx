@@ -52,12 +52,12 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="mt-0.5 text-[11px] text-muted-foreground">Delivery in 15 min</p>
 
         <div className="mt-3 space-y-2">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <select
               value={unit}
               onChange={(e) => setUnit(e.target.value)}
               disabled={product.outOfStock}
-              className="h-9 flex-1 rounded-xl border border-border bg-background px-2 text-xs font-medium outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50"
+              className="h-9 w-full sm:flex-1 rounded-xl border border-border bg-background px-2 text-xs font-medium outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50"
             >
               {product.units.map((u) => (
                 <option key={u} value={u}>
@@ -72,15 +72,15 @@ export function ProductCard({ product }: { product: Product }) {
                 whileTap={{ scale: 0.92 }}
                 disabled={product.outOfStock || (isCustom && !Number(customAmt))}
                 onClick={() => cart.add(product, activeUnit)}
-                className="h-9 rounded-xl bg-gradient-primary px-4 text-xs font-bold text-primary-foreground shadow-soft transition hover:opacity-95 disabled:opacity-40"
+                className="h-9 w-full sm:w-auto rounded-xl bg-gradient-primary px-4 text-xs font-bold text-primary-foreground shadow-soft transition hover:opacity-95 disabled:opacity-40"
               >
                 ADD
               </motion.button>
             ) : (
-              <div className="flex h-9 items-center overflow-hidden rounded-xl bg-gradient-primary text-primary-foreground shadow-soft">
+              <div className="flex h-9 w-full sm:w-auto items-center justify-between sm:justify-start overflow-hidden rounded-xl bg-gradient-primary text-primary-foreground shadow-soft">
                 <button
                   onClick={() => cart.dec(product.id, activeUnit)}
-                  className="grid h-full w-9 place-items-center transition hover:bg-black/10"
+                  className="grid h-full w-10 sm:w-9 place-items-center transition hover:bg-black/10"
                   aria-label="Decrease"
                 >
                   <Minus className="h-3.5 w-3.5" />
@@ -94,12 +94,12 @@ export function ProductCard({ product }: { product: Product }) {
                     const v = Math.max(0, Math.min(999, parseInt(e.target.value || "0", 10) || 0));
                     cart.setQty(product, activeUnit, v);
                   }}
-                  className="w-10 bg-transparent text-center text-xs font-bold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  className="w-12 sm:w-10 bg-transparent text-center text-xs font-bold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                   aria-label="Quantity"
                 />
                 <button
                   onClick={() => cart.inc(product.id, activeUnit)}
-                  className="grid h-full w-9 place-items-center transition hover:bg-black/10"
+                  className="grid h-full w-10 sm:w-9 place-items-center transition hover:bg-black/10"
                   aria-label="Increase"
                 >
                   <Plus className="h-3.5 w-3.5" />
